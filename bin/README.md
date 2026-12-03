@@ -25,3 +25,7 @@ curl -fsSL https://get.helm.sh/helm-v4.3.2-linux-arm64.tar.gz | tar -xzO linux-a
 # mcp-grafana
 
 curl -fsSL https://github.com/grafana/mcp-grafana/releases/latest/download/mcp-grafana_Linux_arm64.tar.gz | tar -xzO mcp-grafana > ~/dev/devcontainers/bin/mcp-grafana && chmod +x ~/dev/devcontainers/bin/mcp-grafana
+
+# twg
+
+V=1.5.0 && B=twg-linux-arm64-v$V && cd /tmp && curl -fsSL -O https://teamwork-graph.atlassian.com/cli/$B -O https://teamwork-graph.atlassian.com/cli/SHA256SUMS-v$V && grep " $B\$" SHA256SUMS-v$V | sha256sum -c - && install -m 0755 $B ~/dev/devcontainers/bin/twg && rm $B SHA256SUMS-v$V

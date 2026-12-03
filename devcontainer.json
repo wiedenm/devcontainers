@@ -88,7 +88,10 @@
     "${localEnv:HOME}/dev/claude-config/.credentials/knime-hub.env",
     // Access to Dash0 (alternative to managed Grafana).
     "--env-file",
-    "${localEnv:HOME}/dev/claude-config/.credentials/dash0.env"
+    "${localEnv:HOME}/dev/claude-config/.credentials/dash0.env",
+    // Access to Atlassian TWG.
+    "--env-file",
+    "${localEnv:HOME}/dev/claude-config/.credentials/twg.env"
   ],
   // Start refreshing AWS credentials on the host, unless already running.
   "initializeCommand": "launchctl print gui/$(id -u)/devcontainers.aws-refresh-credentials >/dev/null 2>&1 || launchctl bootstrap gui/$(id -u) ${localEnv:HOME}/dev/devcontainers/aws/refresh-credentials.plist",
